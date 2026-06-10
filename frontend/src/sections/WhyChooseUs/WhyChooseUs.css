@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Barlow+Condensed:wght@700;800&display=swap');
+@import url('https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css');
+
+.wcu {
+  background: #fff;
+  padding: 80px 0 0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.wcu__container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.wcu__header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 56px;
+}
+
+.wcu__eyebrow {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #C0392B;
+  margin-bottom: 12px;
+}
+
+.wcu__title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #0E0F11;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  margin-bottom: 16px;
+}
+
+.wcu__sub {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #64748B;
+}
+
+.wcu__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 64px;
+}
+
+.wcu-card {
+  display: flex;
+  gap: 18px;
+  padding: 28px 24px;
+  border-radius: 16px;
+  border: 1px solid #EAEDF2;
+  background: #FAFBFC;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.wcu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+  border-color: transparent;
+}
+
+.wcu-card__icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 22px;
+  transition: transform 220ms ease;
+}
+
+.wcu-card:hover .wcu-card__icon-wrap {
+  transform: scale(1.08);
+}
+
+.wcu-card--green .wcu-card__icon-wrap  { background: #D1FAE5; color: #065F46; }
+.wcu-card--blue .wcu-card__icon-wrap   { background: #DBEAFE; color: #1E40AF; }
+.wcu-card--amber .wcu-card__icon-wrap  { background: #FEF3C7; color: #92400E; }
+.wcu-card--purple .wcu-card__icon-wrap { background: #EDE9FE; color: #5B21B6; }
+.wcu-card--red .wcu-card__icon-wrap    { background: #FEE2E2; color: #991B1B; }
+.wcu-card--teal .wcu-card__icon-wrap   { background: #CCFBF1; color: #0F5E57; }
+
+.wcu-card--green:hover  { background: #F0FDF9; }
+.wcu-card--blue:hover   { background: #EFF6FF; }
+.wcu-card--amber:hover  { background: #FFFBEB; }
+.wcu-card--purple:hover { background: #F5F3FF; }
+.wcu-card--red:hover    { background: #FFF5F5; }
+.wcu-card--teal:hover   { background: #F0FDFB; }
+
+.wcu-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wcu-card__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #0E0F11;
+  line-height: 1.3;
+}
+
+.wcu-card__desc {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #64748B;
+}
+
+.wcu__stats-band {
+  background: #0E0F11;
+  border-radius: 20px 20px 0 0;
+  padding: 56px 48px;
+  margin: 0 -24px;
+}
+
+.wcu__stats-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.wcu__stats-label {
+  flex-shrink: 0;
+  max-width: 280px;
+}
+
+.wcu__stats-eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #C0392B;
+  margin-bottom: 10px;
+}
+
+.wcu__stats-tagline {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #8A8E96;
+}
+
+.wcu__stats-row {
+  display: flex;
+  gap: 0;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.wcu-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 40px;
+  border-left: 1px solid rgba(255,255,255,0.08);
+}
+
+.wcu-stat:first-child {
+  border-left: none;
+}
+
+.wcu-stat__value {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 48px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.wcu-stat__label {
+  font-size: 13px;
+  color: #8A8E96;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+@media (max-width: 1080px) {
+  .wcu__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .wcu__stats-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+
+  .wcu__stats-label {
+    max-width: 100%;
+  }
+
+  .wcu__stats-row {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .wcu-stat {
+    padding: 0 20px;
+  }
+}
+
+@media (max-width: 700px) {
+  .wcu {
+    padding: 56px 0 0;
+  }
+
+  .wcu__container {
+    padding: 0 16px;
+  }
+
+  .wcu__header {
+    margin-bottom: 40px;
+  }
+
+  .wcu__grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+
+  .wcu-card {
+    padding: 20px 18px;
+  }
+
+  .wcu__stats-band {
+    padding: 40px 24px;
+    margin: 0 -16px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .wcu__stats-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .wcu-stat {
+    border-left: none;
+    padding: 0;
+    align-items: flex-start;
+  }
+
+  .wcu-stat__value {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 400px) {
+  .wcu-card {
+    flex-direction: column;
+    gap: 14px;
+  }
+}

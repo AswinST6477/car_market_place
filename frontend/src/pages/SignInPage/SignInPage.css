@@ -1,0 +1,449 @@
+/* ── Design Tokens ─────────────────────────────────────── */
+:root {
+    --primary:        #C0392B;
+    --primary-dark:   #96281B;
+    --primary-light:  #e74c3c;
+    --primary-muted:  rgba(192, 57, 43, 0.09);
+  
+    --dark-bg:        #0f0f1a;
+    --dark-panel:     #14142a;
+    --dark-surface:   #1a1a2e;
+  
+    --text-on-dark:        #f0f0f8;
+    --text-on-dark-muted:  rgba(240, 240, 248, 0.55);
+  
+    --surface:        #ffffff;
+    --surface-2:      #f7f7f9;
+    --border:         #e8e8ef;
+  
+    --text-primary:   #111118;
+    --text-secondary: #6b7280;
+    --text-muted:     #9ca3af;
+  
+    --radius-sm:  6px;
+    --radius:     12px;
+    --radius-lg:  18px;
+    --transition: 0.18s ease;
+  }
+  
+  /* ── Base ─────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  .signin-root {
+    display: flex;
+    min-height: 100vh;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  }
+  
+  /* ── Left Panel ───────────────────────────────────────── */
+  .signin-left {
+    width: 50%;
+    background: var(--dark-bg);
+    display: flex;
+    align-items: stretch;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Subtle radial glow from bottom-left */
+  .signin-left::before {
+    content: '';
+    position: absolute;
+    bottom: -80px;
+    left: -60px;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(192,57,43,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  
+  /* Dot grid texture */
+  .signin-left::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+  }
+  
+  .signin-left-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 48px;
+    width: 100%;
+  }
+  
+  /* Logo */
+  .signin-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: auto;
+  }
+  
+  .signin-logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--primary);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  
+  .signin-logo-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-on-dark);
+    letter-spacing: -0.4px;
+  }
+  
+  /* Hero text */
+  .signin-hero-text {
+    margin-top: 52px;
+    margin-bottom: 12px;
+  }
+  
+  .signin-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--primary-light);
+    margin-bottom: 14px;
+  }
+  
+  .signin-headline {
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 800;
+    color: var(--text-on-dark);
+    line-height: 1.18;
+    letter-spacing: -1px;
+    margin-bottom: 14px;
+  }
+  
+  .signin-headline em {
+    font-style: normal;
+    color: var(--primary-light);
+  }
+  
+  .signin-sub {
+    font-size: 14px;
+    color: var(--text-on-dark-muted);
+    line-height: 1.6;
+    max-width: 320px;
+  }
+  
+  /* Car illustration */
+  .hero-car-svg {
+    width: 100%;
+    max-width: 400px;
+    margin: 28px 0 24px;
+    filter: drop-shadow(0 12px 32px rgba(192,57,43,0.2));
+  }
+  
+  /* Trust stats */
+  .signin-trust-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    padding: 20px 0 0;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: auto;
+  }
+  
+  .trust-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    text-align: center;
+  }
+  
+  .trust-value {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-on-dark);
+    letter-spacing: -0.5px;
+  }
+  
+  .trust-label {
+    font-size: 11px;
+    color: var(--text-on-dark-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  .trust-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,0.1);
+    flex-shrink: 0;
+  }
+  
+  /* ── Right Panel ──────────────────────────────────────── */
+  .signin-right {
+    width: 50%;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 32px;
+  }
+  
+  .signin-form-wrap {
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .signin-form-header {
+    margin-bottom: 32px;
+  }
+  
+  .signin-form-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.6px;
+    margin-bottom: 6px;
+  }
+  
+  .signin-form-sub {
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+  
+  /* ── Role Cards ───────────────────────────────────────── */
+  .role-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  
+  .role-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    text-align: left;
+    width: 100%;
+  }
+  
+  .role-card:hover {
+    border-color: var(--primary);
+    background: var(--primary-muted);
+    transform: translateY(-1px);
+  }
+  
+  .role-card.selected {
+    border-color: var(--primary);
+    background: var(--primary-muted);
+  }
+  
+  .role-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background var(--transition), color var(--transition);
+  }
+  
+  .role-icon-wrap.customer {
+    background: rgba(59,130,246,0.1);
+    color: #3b82f6;
+  }
+  
+  .role-icon-wrap.dealer {
+    background: rgba(192,57,43,0.1);
+    color: var(--primary);
+  }
+  
+  .role-card.selected .role-icon-wrap.customer {
+    background: rgba(59,130,246,0.18);
+  }
+  
+  .role-card.selected .role-icon-wrap.dealer {
+    background: rgba(192,57,43,0.18);
+  }
+  
+  .role-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  
+  .role-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  
+  .role-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  
+  .role-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    flex-shrink: 0;
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+  }
+  
+  .role-card.selected .role-check {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+  
+  /* ── Google Button ────────────────────────────────────── */
+  .google-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 20px;
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all var(--transition);
+    font-family: inherit;
+    margin-bottom: 10px;
+  }
+  
+  .google-btn.active {
+    border-color: #d1d5db;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  
+  .google-btn.active:hover {
+    border-color: var(--primary);
+    background: var(--primary-muted);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(192,57,43,0.15);
+  }
+  
+  .google-btn.disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    color: var(--text-muted);
+  }
+  
+  /* ── Role hint ────────────────────────────────────────── */
+  .signin-role-hint {
+    font-size: 12px;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 4px;
+    min-height: 18px;
+    animation: fadein 0.2s ease;
+  }
+  
+  @keyframes fadein {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* ── Divider ──────────────────────────────────────────── */
+  .signin-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0 16px;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+  
+  .signin-divider::before,
+  .signin-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  
+  /* ── Alt / Terms ──────────────────────────────────────── */
+  .signin-alt {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .signin-link {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  
+  .signin-link:hover { text-decoration: underline; }
+  
+  .signin-terms {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    line-height: 1.6;
+  }
+  
+  .signin-link-muted {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  
+  /* ── Responsive ───────────────────────────────────────── */
+  @media (max-width: 820px) {
+    .signin-root { flex-direction: column; }
+  
+    .signin-left {
+      width: 100%;
+      min-height: 260px;
+    }
+  
+    .signin-left-inner { padding: 28px 24px 24px; }
+  
+    .signin-hero-text { margin-top: 16px; }
+  
+    .hero-car-svg { max-width: 280px; margin: 12px 0; }
+  
+    .signin-right {
+      width: 100%;
+      padding: 32px 20px 40px;
+    }
+  
+    .signin-trust-row { display: none; }
+  }
+  
+  @media (max-width: 420px) {
+    .signin-headline { font-size: 24px; }
+    .signin-form-wrap { max-width: 100%; }
+  }
