@@ -1,19 +1,18 @@
 import { db } from "./index.js";
+import { userTypes } from "./schemas/userTypes.js";
 
 async function seedDatabase() {
   console.log("Seeding datas...");
 
-  // Insert user types
-  // const values = Object.values(usersTypes);
-  // await db.insert(userTypes).values(values);
+  const userTypesData = [
+    { name: "buyer", description: "Regular buyer user" },
+    { name: "dealer", description: "Car dealer user" },
+    { name: "admin", description: "Administrator user" },
+  ];
 
-  // // Insert appointment statuese
-  // const appointmentStatueses = Object.values(appointmentStatuses);
-  // await db.insert(appointmentStatus).values(appointmentStatueses);
-
-  // // Insert notification types
-  // const notificationTypesss = Object.values(notificationTypess);
-  // await db.insert(notificationTypes).values(notificationTypesss);
+  for (const type of userTypesData) {
+    await db.insert(userTypes).values(type).onConflictDoNothing();
+  }
 
   console.log("Seeding completed ....");
   process.exit(0);

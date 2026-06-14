@@ -50,7 +50,6 @@ function Banner() {
 
   const handleSearch = (e) => {
     e.preventDefault();
-    console.log("Search:", { make, budget, type });
   };
 
   return (

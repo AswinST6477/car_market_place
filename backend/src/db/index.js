@@ -25,12 +25,12 @@ const pool = new Pool({
 pool
   .connect()
   .then((client) => {
-    console.log("✅ PostgreSQL connected successfully");
+    console.log("PostgreSQL connected successfully :) ....");
 
-    client.release(); // release the client back to pool
+    client.release();
   })
   .catch((err) => {
-    console.error("❌ PostgreSQL connection failed");
+    console.error("PostgreSQL connection failed : (");
     console.error(err);
   });
 

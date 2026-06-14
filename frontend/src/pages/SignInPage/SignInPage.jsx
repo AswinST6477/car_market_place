@@ -1,6 +1,10 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./SignInPage.css";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { completeGoogleAuth } from "../../services/auth.service";
+import { auth } from "../../config/firebase";
+import { userMappings } from "../../constants/userMappings";
 
 const GoogleIcon = () => (
   <svg
@@ -113,13 +117,28 @@ function SignInPage() {
   const [role, setRole] = useState(null);
   const navigate = useNavigate();
 
-  const handleGoogleSignIn = () => {
-    if (!role) return;
-    alert(
-      `Signing in as ${role} with Google…\nIntegrate Firebase / Google OAuth here.`
-    );
-    if (role === "dealer") navigate("/dealer/dashboard");
-    else navigate("/");
+  const handleGoogleSignIn = async () => {
+    try {
+      const provider = new GoogleAuthProvider();
+      const result = await signInWithPopup(auth, provider);
+      const idToken = await result.user.getIdToken();
+      const authData = await completeGoogleAuth({
+        idToken,
+        userType: "customer",
+      });
+
+      const userData = authData?.data?.user;
+
+      if (userData) {
+        if (userData?.userTypeId === userMappings.DEALER.id) {
+          navigate("/dealer/profile");
+        } else {
+          navigate("/");
+        }
+      }
+    } catch (err) {
+      console.error("Google sign-in failed", err);
+    }
   };
 
   return (

@@ -23,7 +23,9 @@ function Header() {
 
   const handleSearch = (e) => {
     e.preventDefault();
-    if (searchQuery.trim()) console.log("Searching:", searchQuery);
+    if (searchQuery.trim()) {
+      // searching
+    }
   };
 
   return (

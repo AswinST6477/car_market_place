@@ -5,7 +5,7 @@ import { users } from "../db/schemas/users.js";
 
 export const authMiddleware = async (req, res, next) => {
   try {
-    const authHeader = req.headers.authorization;
+    const authHeader = req.headers.authorization; 
 
     if (!authHeader) {
       return res.status(401).json({ message: "Authorization token missing" });
@@ -21,10 +21,6 @@ export const authMiddleware = async (req, res, next) => {
 
     if (!user) {
       return res.status(401).json({ message: "Invalid token user" });
-    }
-
-    if (!user.isActive) {
-      return res.status(403).json({ message: "User account is disabled" });
     }
 
     req.user = user;

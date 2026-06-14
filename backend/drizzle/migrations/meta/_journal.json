@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1781163796843,
+      "tag": "0000_heavy_silk_fever",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1781278574133,
+      "tag": "0001_careless_firedrake",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1781445254453,
+      "tag": "0002_workable_gunslinger",
+      "breakpoints": true
+    }
+  ]
+}
